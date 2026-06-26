@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Space Dodger Deluxe - Endless runner game luar angkasa. Hindari meteor, kumpulkan koin, raih skor tertinggi!">
+  <meta name="theme-color" content="#000000">
+  <title>Space Dodger Deluxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Game Canvas -->
+  <canvas id="gameCanvas" aria-label="Space Dodger Deluxe game canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" aria-live="polite" aria-atomic="true">
+    <div class="hud-item">
+      <span class="hud-label">SKOR</span>
+      <span id="scoreValue" class="hud-value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">KOIN</span>
+      <span id="coinsValue" class="hud-value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">TERBAIK</span>
+      <span id="hudHighScore" class="hud-value">0</span>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="overlay" role="status" aria-label="Memuat game">
+    <div class="loading-content">
+      <div class="loading-logo">⬟</div>
+      <h1 class="title-main">SPACE DODGER</h1>
+      <p class="title-sub">DELUXE</p>
+      <div class="loading-bar-wrap">
+        <div id="loadingBar" class="loading-bar"></div>
+      </div>
+      <p class="loading-text">Memuat...</p>
+    </div>
+  </div>
+
+  <!-- Main Menu Overlay -->
+  <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-label="Menu utama">
+    <div class="overlay-content">
+      <div class="menu-logo">⬟</div>
+      <h1 class="title-main">SPACE DODGER</h1>
+      <p class="title-sub">DELUXE</p>
+      <p class="menu-desc">Hindari meteor. Kumpulkan koin. Bertahan selama mungkin.</p>
+      <div class="highscore-display">
+        <span class="hud-label">SKOR TERTINGGI</span>
+        <span id="menuHighScore" class="highscore-num">0</span>
+      </div>
+      <button class="btn-primary" onclick="startGame()" aria-label="Mulai permainan">
+        <span class="btn-icon">▶</span> MULAI
+      </button>
+      <div class="controls-hint">
+        <div class="hint-row">
+          <kbd>←</kbd><kbd>→</kbd> <span>atau</span> <kbd>A</kbd><kbd>D</kbd> <span>— Gerak</span>
+        </div>
+        <div class="hint-row">
+          <kbd>SPACE</kbd> <span>— Jeda / Lanjutkan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Game dijeda">
+    <div class="overlay-content">
+      <div class="pause-icon">⏸</div>
+      <h2 class="overlay-title">JEDA</h2>
+      <div class="pause-stats">
+        <div class="stat-row">
+          <span>Skor saat ini</span>
+          <span id="pauseScore">0</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="resumeGame()" aria-label="Lanjutkan permainan">
+        <span class="btn-icon">▶</span> LANJUTKAN
+      </button>
+      <button class="btn-secondary" onclick="goToMenu()" aria-label="Kembali ke menu">MENU</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameOverOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Permainan selesai">
+    <div class="overlay-content">
+      <div class="gameover-icon">💥</div>
+      <h2 class="overlay-title">GAME OVER</h2>
+      <div class="final-stats">
+        <div class="stat-row">
+          <span>Skor Anda</span>
+          <span id="scoreValue2" class="stat-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Koin Dikumpulkan</span>
+          <span id="coinsValue2">0</span>
+        </div>
+        <div class="stat-row highlight" id="newRecordRow" style="display:none">
+          <span>🏆 REKOR BARU!</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-row">
+          <span>Skor Tertinggi</span>
+          <span id="highScoreValue" class="stat-highscore">0</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startGame()" aria-label="Main lagi">
+        <span class="btn-icon">↺</span> MAIN LAGI
+      </button>
+      <button class="btn-secondary" onclick="goToMenu()" aria-label="Kembali ke menu">MENU</button>
+    </div>
+  </div>
+
+  <!-- Touch Controls -->
+  <div id="touchControls" aria-hidden="true">
+    <button id="btn-left" class="touch-btn" aria-label="Gerak kiri">◀</button>
+    <button id="btn-pause" class="touch-btn touch-btn-pause" aria-label="Jeda">⏸</button>
+    <button id="btn-right" class="touch-btn" aria-label="Gerak kanan">▶</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
